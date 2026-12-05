@@ -93,7 +93,7 @@ iframe{{width:100%;height:340px;border:0;border-radius:20px;filter:saturate(.9)}
 footer{{text-align:center;color:var(--mut);font-size:12px;padding:20px 22px 30px}}
 .bar{{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:8px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--ac2)}}.bar a{{flex:1;text-align:center;padding:12px 6px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;background:var(--ac2);color:var(--dark)}}.bar a.w{{background:#25d366;color:#05230f}}
 .rv{{opacity:0;transform:translateY(22px);transition:.8s}}.rv.in{{opacity:1;transform:none}}
-@media(max-width:780px){{.hero,.two{{grid-template-columns:1fr}}.art{{max-width:300px;margin:auto;order:-1}}.c1{{left:0}}nav ul{{display:none}}.hero{{padding-top:40px}}}}</style></head><body>
+@media(max-width:780px){{.logo{{white-space:nowrap;font-size:1.05rem}}.pill{{font-size:11.5px;padding:6px 10px;gap:6px;white-space:nowrap}}nav{{padding:12px 14px}}.hero,.two{{grid-template-columns:1fr}}.art{{max-width:300px;margin:auto;order:-1}}.c1{{left:0}}nav ul{{display:none}}.hero{{padding-top:40px}}}}</style></head><body>
 <div class="top">Prévia criada pela Meridian · não é o site oficial de {name}</div>
 <nav><div class="logo">{short}</div><ul><li><a href="#sobre">Sobre</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#horarios">Horários</a></li><li><a href="#onde">Onde estamos</a></li></ul><span class="pill" id="st"><span class="dot"></span><span id="stt">Horários</span></span></nav>
 <header class="hero"><div><div class="kick">{kicker}</div><h1>{h1}</h1><p class="lead">{lead}</p>
