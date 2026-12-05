@@ -3,7 +3,7 @@ E=html.escape
 # horas: índice 0=domingo ... 6=sábado; lista de (abre,fecha) em "HH:MM"
 def H(d): return d
 CAFES=[
-dict(slug="delicie",name="Deliciê Doceria e Cafeteria",short="Deliciê",city="Toledo-PR",
+dict(slug="delicie",art="cake",name="Deliciê Doceria e Cafeteria",short="Deliciê",city="Toledo-PR",
  tel="(45) 99971-8048",wa="5545999718048",ig="delicie_cafeteria",
  kicker="Doceria e cafeteria · Toledo-PR",h1="Que nossa doçura seja contagiante!",
  lead="Tortas, bolos, cafés e bebidas geladas no centro de Toledo. Passe para um café ou peça pelo iFood.",
@@ -13,7 +13,7 @@ dict(slug="delicie",name="Deliciê Doceria e Cafeteria",short="Deliciê",city="T
  about=["A Deliciê é uma doceria e cafeteria no centro de Toledo, aberta de segunda a sábado.","O cardápio reúne cafés, bebidas quentes, tortas e bolos, frapês e sodas, além de eventos e do Café Orfeu."],
  items=[("☕","Cafés","Do expresso ao café Orfeu."),("🍰","Tortas e bolos","Para o café da tarde ou para presentear."),("🔥","Bebidas quentes","Para esquentar o dia."),("🧋","Frapê","Bebidas geladas e cremosas."),("🍹","Sodas","Refrescantes e coloridas."),("🎉","Eventos","Encomendas para ocasiões especiais.")],
  extra=("🛵","Peça pelo iFood","A Deliciê também atende por delivery no iFood.")),
-dict(slug="brooklyn-cafe",name="Brooklyn Café",short="Brooklyn Café",city="Toledo-PR",
+dict(slug="brooklyn-cafe",art="cup",name="Brooklyn Café",short="Brooklyn Café",city="Toledo-PR",
  tel="(45) 99862-4128",wa="5545998624128",ig="brooklyn.cafee",
  kicker="Cafeteria · Centro de Toledo",h1="Um bom café, comidas gostosas e boa conversa.",
  lead="O Brooklyn Café é um lugar para se encontrar, pedir um café e ficar mais um pouco.",
@@ -23,7 +23,7 @@ dict(slug="brooklyn-cafe",name="Brooklyn Café",short="Brooklyn Café",city="Tol
  about=["No Brooklyn Café, a ideia é simples: um bom café, comidas gostosas e boa conversa.","A casa é conhecida no centro de Toledo e está no Instagram com a rotina da cafeteria, os bolos e os eventos."],
  items=[("☕","Cafés","O básico bem feito, todos os dias."),("🍽️","Comidas","Opções para o lanche e a refeição leve."),("🍰","Bolos","Para acompanhar o café."),("💬","Boa conversa","Um ambiente para ficar à vontade.")],
  extra=None),
-dict(slug="stotte-cafe",name="Støtte Café",short="Støtte Café",city="Novo Sarandi · Toledo-PR",
+dict(slug="stotte-cafe",art="cup",name="Støtte Café",short="Støtte Café",city="Novo Sarandi · Toledo-PR",
  tel="(45) 99857-4492",wa="5545998574492",ig="stotte_cafe",
  kicker="Cafeteria · Novo Sarandi, Toledo-PR",h1="Um lugar feito para sentir, pausar e aproveitar.",
  lead="Uma cafeteria no distrito de Novo Sarandi, em Toledo, para desacelerar com um bom café.",
@@ -33,7 +33,7 @@ dict(slug="stotte-cafe",name="Støtte Café",short="Støtte Café",city="Novo Sa
  about=["A Støtte Café fica no distrito de Novo Sarandi, em Toledo, e foi pensada como um lugar para sentir, pausar e aproveitar.","Tem cardápio e combos, com atendimento à tarde de segunda a sábado e de manhã às sextas e sábados."],
  items=[("📖","Cardápio","Cafés e acompanhamentos da casa."),("🍪","Combos","Combinações para dividir ou para aproveitar sozinho."),("🤎","Clientes","Quem passa por aqui volta.")],
  extra=None),
-dict(slug="docitare",name="Docitare Doceria e Cafeteria",short="Docitare",city="Toledo-PR",
+dict(slug="docitare",art="cake",name="Docitare Doceria e Cafeteria",short="Docitare",city="Toledo-PR",
  tel="(45) 99993-0308",wa="5545999930308",ig="",
  kicker="Doceria e cafeteria · Centro de Toledo",h1="Doceria e cafeteria no centro de Toledo.",
  lead="Doces e café em um só lugar. Chame no WhatsApp e confira as opções do dia.",
@@ -44,6 +44,25 @@ dict(slug="docitare",name="Docitare Doceria e Cafeteria",short="Docitare",city="
  items=[("🍰","Doces","Para adoçar o dia."),("☕","Café","Para acompanhar.")],
  extra=None),
 ]
+
+CUP='''<svg viewBox="0 0 320 300" class="ill" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".82"/></linearGradient></defs>
+<ellipse cx="160" cy="262" rx="120" ry="22" fill="#000" opacity=".12"/>
+<ellipse cx="160" cy="246" rx="116" ry="26" fill="var(--ac2)" stroke="var(--ac)" stroke-width="3"/>
+<ellipse cx="160" cy="242" rx="84" ry="16" fill="var(--card)" opacity=".7"/>
+<path d="M82 118h156v54c0 44-30 72-78 72s-78-28-78-72z" fill="url(#cg)" stroke="var(--ac)" stroke-width="4"/>
+<path d="M82 150h156" stroke="var(--ac)" stroke-width="10" opacity=".85"/>
+<path d="M238 132c34-4 48 12 42 34-6 22-26 32-52 30" fill="none" stroke="var(--ac)" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="160" cy="118" rx="78" ry="16" fill="var(--dark)"/>
+<ellipse cx="160" cy="117" rx="62" ry="10" fill="#6b4226"/>
+<path d="M130 112c10-6 22-6 30 0s20 6 30 0" fill="none" stroke="#c9996b" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<g fill="none" stroke="var(--ac)" stroke-width="5" stroke-linecap="round" opacity=".55"><path class="st s1" d="M128 92c-14-16 12-26-2-44"/><path class="st s2" d="M160 88c-14-16 12-26-2-44"/><path class="st s3" d="M192 92c-14-16 12-26-2-44"/></g></svg>'''
+CAKE='''<svg viewBox="0 0 320 300" class="ill" aria-hidden="true"><ellipse cx="160" cy="262" rx="124" ry="20" fill="#000" opacity=".12"/>
+<ellipse cx="160" cy="244" rx="120" ry="26" fill="var(--ac2)" stroke="var(--ac)" stroke-width="3"/>
+<path d="M70 196l180-44v62l-180 36z" fill="var(--card)" stroke="var(--ac)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M70 196l180-44" stroke="var(--ac)" stroke-width="4"/><path d="M70 214l180-44" stroke="var(--ac)" stroke-width="10" opacity=".35"/>
+<path d="M70 196l70-92 110 48z" fill="var(--ac2)" stroke="var(--ac)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M84 180l60-72 6 14c10-4 14 10 22 8s14-14 24-8l8 10" fill="none" stroke="var(--ac)" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+<circle cx="176" cy="96" r="14" fill="var(--ac)"/><path d="M176 84c2-12 10-18 18-20" stroke="var(--dark)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="171" cy="91" r="4" fill="#fff" opacity=".6"/></svg>'''
 DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
@@ -60,7 +79,7 @@ nav{{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-con
 h1{{font-family:'{fh}',serif;font-weight:900;font-size:clamp(2.3rem,6.5vw,4.4rem);line-height:1.04;letter-spacing:-.01em}}
 .lead{{margin-top:20px;color:var(--mut);font-size:1.12rem;max-width:48ch}}.btns{{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}}
 .btn{{padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:.25s}}.b1{{background:var(--ac);color:#fff}}.b1:hover{{transform:translateY(-3px)}}.b2{{border:1.5px solid var(--ac);color:var(--ac)}}
-.art{{aspect-ratio:1;border-radius:50% 50% 46% 54%/55% 45% 55% 45%;background:radial-gradient(circle at 35% 30%,var(--ac2),var(--ac));display:flex;align-items:center;justify-content:center;font-size:clamp(5rem,16vw,9rem);box-shadow:0 30px 60px -20px var(--ac)}}
+.art{{position:relative;aspect-ratio:1;display:grid;place-items:center}}.art:before,.art:after{{content:'';position:absolute;border-radius:50%;border:1.5px solid var(--ac2)}}.art:before{{inset:2%;background:radial-gradient(circle at 50% 38%,var(--ac2),transparent 68%)}}.art:after{{inset:14%;border-style:dashed;border-color:var(--ac);opacity:.35;animation:spin 60s linear infinite}}@keyframes spin{{to{{transform:rotate(360deg)}}}}.ill{{position:relative;z-index:1;width:84%;height:auto;filter:drop-shadow(0 18px 18px #0002);animation:fl 6s ease-in-out infinite}}@keyframes fl{{50%{{transform:translateY(-8px)}}}}.st{{stroke-dasharray:60;animation:sm 3s ease-in-out infinite}}.s2{{animation-delay:.5s}}.s3{{animation-delay:1s}}@keyframes sm{{0%{{stroke-dashoffset:60;opacity:0}}40%{{opacity:.6}}100%{{stroke-dashoffset:-60;opacity:0}}}}.chip{{position:absolute;z-index:2;background:var(--card);border:1px solid var(--ac2);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;box-shadow:0 8px 20px -8px #0003}}.c1{{left:-2%;bottom:16%}}.c2{{right:0;top:10%}}@media(prefers-reduced-motion:reduce){{.ill,.st,.art:after{{animation:none}}}}
 section{{max-width:1100px;margin:auto;padding:70px 22px}}h2{{font-family:'{fh}',serif;font-weight:900;font-size:clamp(1.8rem,4.5vw,2.8rem);margin-bottom:26px}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:44px}}.two p{{color:var(--mut);margin-bottom:14px;font-size:1.05rem}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}}
@@ -74,11 +93,11 @@ iframe{{width:100%;height:340px;border:0;border-radius:20px;filter:saturate(.9)}
 footer{{text-align:center;color:var(--mut);font-size:12px;padding:20px 22px 30px}}
 .bar{{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:8px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--ac2)}}.bar a{{flex:1;text-align:center;padding:12px 6px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;background:var(--ac2);color:var(--dark)}}.bar a.w{{background:#25d366;color:#05230f}}
 .rv{{opacity:0;transform:translateY(22px);transition:.8s}}.rv.in{{opacity:1;transform:none}}
-@media(max-width:780px){{.hero,.two{{grid-template-columns:1fr}}.art{{max-width:260px;margin:auto;order:-1}}nav ul{{display:none}}.hero{{padding-top:40px}}}}</style></head><body>
+@media(max-width:780px){{.hero,.two{{grid-template-columns:1fr}}.art{{max-width:300px;margin:auto;order:-1}}.c1{{left:0}}nav ul{{display:none}}.hero{{padding-top:40px}}}}</style></head><body>
 <div class="top">Prévia criada pela Meridian · não é o site oficial de {name}</div>
 <nav><div class="logo">{short}</div><ul><li><a href="#sobre">Sobre</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#horarios">Horários</a></li><li><a href="#onde">Onde estamos</a></li></ul><span class="pill" id="st"><span class="dot"></span><span id="stt">Horários</span></span></nav>
 <header class="hero"><div><div class="kick">{kicker}</div><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="btns"><a class="btn b1" href="{wal}">Falar no WhatsApp</a>{btn2}</div></div><div class="art">☕</div></header>
+<div class="btns"><a class="btn b1" href="{wal}">Falar no WhatsApp</a>{btn2}</div></div><div class="art">{art}<span class="chip c1">{chip1}</span><span class="chip c2">{chip2}</span></div></header>
 <section id="sobre" class="rv"><div class="two"><div><h2>Sobre</h2>{about}</div><div><h2 style="font-size:1.3rem">Em resumo</h2><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><b style="font-size:1rem">Onde</b><span>{city}</span></div><div class="card"><b style="font-size:1rem">Contato</b><span>{tel}</span></div></div></div></div></section>
 <section id="cardapio" class="rv"><h2>O que você encontra</h2><div class="grid">{items}</div>{extra}<p class="note">O cardápio completo e os valores serão preenchidos com as informações da própria casa.</p></section>
 <section id="horarios" class="rv"><h2>Horários</h2><table id="tb">{rows}</table></section>
@@ -100,6 +119,6 @@ for c in CAFES:
     btn2=f'<a class="btn b2" href="https://instagram.com/{c["ig"]}">@{c["ig"]}</a>' if c["ig"] else f'<a class="btn b2" href="{maps}">Ver no mapa</a>'
     d=dict(c);d.update(name=E(c["name"]),short=E(c["short"]),kicker=E(c["kicker"]),h1=E(c["h1"]),lead=E(c["lead"]),addr=E(c["addr"]),city=E(c["city"]),
       gf=c["fh"].replace(" ","+"),about="".join(f"<p>{E(p)}</p>" for p in c["about"]),items=items,extra=extra,rows=rows,wal=wal,maps=maps,btn2=btn2,
-      mq=urllib.parse.quote(c["q"]),hj=json.dumps({k:v for k,v in c["hours"].items()}))
-    d.pop("hours");d.pop("ig")
+      mq=urllib.parse.quote(c["q"]),art=(CAKE if c["art"]=="cake" else CUP),chip1=E(c["city"]),chip2="Aberto %d dias por semana"%sum(1 for v in c["hours"].values() if v),hj=json.dumps({k:v for k,v in c["hours"].items()}))
+    d.pop("hours");d.pop("ig");d.pop("art_k",None)
     open(f'{c["slug"]}/index.html',"w").write(T.format(**d))
