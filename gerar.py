@@ -2,7 +2,7 @@ import os, html, urllib.parse
 E=html.escape
 EMB={
 'wings':'<svg viewBox="0 0 120 60" fill="currentColor"><path d="M60 30 C45 28 30 20 4 8 C14 24 30 36 52 38 Z"/><path d="M60 30 C75 28 90 20 116 8 C106 24 90 36 68 38 Z"/><path d="M52 42 C40 42 28 40 16 34 C26 46 40 50 56 48Z"/><path d="M68 42 C80 42 92 40 104 34 C94 46 80 50 64 48Z"/></svg>',
-'eagle':'<svg viewBox="0 0 120 60" fill="currentColor"><path d="M8 34 C30 30 44 22 56 8 C60 14 62 18 68 20 C80 12 100 10 112 14 C100 18 92 24 88 32 C80 30 72 32 66 38 C60 34 54 36 48 44 C38 40 22 38 8 34Z"/><circle cx="64" cy="24" r="2" fill="#000"/></svg>',
+'eagle':'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="3"/><text x="30" y="40" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="32" fill="currentColor">B</text></svg>',
 'shears':'<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="62" r="9"/><circle cx="56" cy="62" r="9"/><path d="M29 54 L58 10M51 54 L22 10"/></svg>',
 'pole':'<svg viewBox="0 0 40 90"><defs><pattern id="s" width="40" height="24" patternUnits="userSpaceOnUse" patternTransform="skewY(-30)"><rect width="40" height="8" fill="#d62828"/><rect y="8" width="40" height="8" fill="#fff"/><rect y="16" width="40" height="8" fill="#1d4ed8"/></pattern></defs><rect x="8" y="10" width="24" height="70" rx="12" fill="url(#s)" stroke="#fff" stroke-width="2"/></svg>',
 }
@@ -48,7 +48,7 @@ body{{background:var(--bg);color:var(--fg);font:16px/1.65 {fb},system-ui,sans-se
 .top{{background:var(--ac);color:#000;text-align:center;font-size:12px;font-weight:600;padding:7px 14px;letter-spacing:.02em}}
 nav{{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ac2)}}
 .logo{{display:flex;align-items:center;gap:12px;font-family:{fh},sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:1.05rem}}
-.logo svg{{width:46px;height:30px;color:var(--ac)}}nav a.cta{{background:var(--ac);color:#000;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}}
+.logo svg{{width:46px;height:34px;color:var(--ac)}}nav a.cta{{background:var(--ac);color:#000;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}}
 .hero{{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:60px 24px;max-width:1100px;margin:auto;position:relative}}
 .hero .emb{{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:min(60vw,520px);color:var(--ac);opacity:.09;pointer-events:none}}
 .kick{{color:var(--ac);text-transform:uppercase;letter-spacing:.25em;font-size:12px;font-weight:600;margin-bottom:22px}}
