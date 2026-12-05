@@ -38,6 +38,14 @@ dict(
  bg="#0a0a0b",fg="#f6f6f6",mut="#9a9a9f",ac="#e63946",ac2="#1b1b20",fh="'Oswald'",fb="Inter",gf="Oswald:wght@500;700&family=Inter:wght@400;600",
  about=["Desde 2016, a Navalha's Sharp trabalha com um princípio: excelência em cada detalhe.","Além do corte e da barba, a casa oferece serviços extras."],
  tags=["Corte","Barba","Serviços extras","Desde 2016"]),
+dict(
+ slug="mazzo",name="Mazzo Barbearia",short="Mazzo Barbearia",bairro="Ciro Nardi",tel="(45) 99943-8696",wa="5545999438696",
+ ig="mazzo_barbearia",emb="shears",kicker="Barbearia · Cascavel-PR",
+ h1="Estilo com clima retrô.",lead="Barbearia para toda a família, com ambiente tranquilo, videogames e muito bom papo. Agende seu horário.",
+ addr="R. Gen. Osório, 726 · Ciro Nardi · Cascavel-PR",hours="",
+ bg="#0d0b09",fg="#f2ebe0",mut="#a59a8a",ac="#d9a441",ac2="#2a2118",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue&family=Inter:wght@400;600",
+ about=["Na Mazzo, o foco é o serviço com excelência e o conforto de um ambiente tranquilo para o cuidado masculino.","Atendimento para toda a família, por agendamento."],
+ tags=["Corte","Barba","Para toda a família","Agendamento"]),
 ]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
