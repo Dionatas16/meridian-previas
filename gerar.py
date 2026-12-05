@@ -90,6 +90,10 @@ dict(slug="blitz",name="Blitz Barbearia",short="Blitz",bairro="Periolo",tel="(45
  h1="Corte com hora marcada.",lead="Blitz Barbearia, na Rua Guatemala, no bairro Periolo, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="R. Guatemala, 885 · Periolo · Cascavel-PR",hours="",
  bg="#0b0b0d",fg="#f2f0ec",mut="#9a968f",ac="#c9a45c",ac2="#1a1814",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
  about=['A Blitz Barbearia atende na Rua Guatemala, no bairro Periolo.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Periolo']),
+dict(slug="cordova",name="Barbearia Cordova",short="Cordova",bairro="Neva",tel="(45) 99822-3969",wa="5545998223969",ig="",emb="shears",kicker="Barbearia · Neva",
+ h1="Corte com hora marcada.",lead="Barbearia Cordova, na Rua Cuiabá, no bairro Neva, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="R. Cuiabá, 3440 · Neva · Cascavel-PR",hours="",
+ bg="#0b0b0d",fg="#f2f0ec",mut="#9a968f",ac="#c9a45c",ac2="#1a1814",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Barbearia Cordova atende na Rua Cuiabá, no bairro Neva.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Neva']),
 ]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
