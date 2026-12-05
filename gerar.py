@@ -6,6 +6,10 @@ EMB={
 'shears':'<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="62" r="9"/><circle cx="56" cy="62" r="9"/><path d="M29 54 L58 10M51 54 L22 10"/></svg>',
 'pole':'<svg viewBox="0 0 40 90"><defs><pattern id="s" width="40" height="24" patternUnits="userSpaceOnUse" patternTransform="skewY(-30)"><rect width="40" height="8" fill="#d62828"/><rect y="8" width="40" height="8" fill="#fff"/><rect y="16" width="40" height="8" fill="#1d4ed8"/></pattern></defs><rect x="8" y="10" width="24" height="70" rx="12" fill="url(#s)" stroke="#fff" stroke-width="2"/></svg>',
 }
+
+def _mono(l):
+    return '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="3"/><text x="30" y="41" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="32" fill="currentColor">'+l+'</text></svg>'
+for _l in "AVQP": EMB['m'+_l]=_mono(_l)
 S=[dict(
  slug="studio-liow",name="Studio Liow Barber",short="Studio Liow",bairro="São Cristóvão",tel="(45) 99829-4321",wa="5545998294321",
  ig="studioliowbarber",emb="wings",kicker="Barbearia · Cascavel-PR",
@@ -46,6 +50,38 @@ dict(
  bg="#0d0b09",fg="#f2ebe0",mut="#a59a8a",ac="#d9a441",ac2="#2a2118",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue&family=Inter:wght@400;600",
  about=["Na Mazzo, o foco é o serviço com excelência e o conforto de um ambiente tranquilo para o cuidado masculino.","Atendimento para toda a família, por agendamento."],
  tags=["Corte","Barba","Para toda a família","Agendamento"]),
+ dict(slug="zicartola",name="Barbearia Zicartola",short="Zicartola",bairro="Cascavel",tel="(45) 99134-3267",wa="5545991343267",ig="barbeariazicartola",emb="shears",kicker="Clube Zicartola · Cascavel-PR",
+ h1="Visual sempre renovado.",lead="Clube Zicartola: cortes ilimitados e o visual sempre renovado, em duas unidades em Cascavel.",addr="Unidade Afonso Pena, 1709 · Unidade Vicente Machado, 1316 · Cascavel-PR",hours="",
+ bg="#090e0b",fg="#efe9da",mut="#9aa596",ac="#7fae8a",ac2="#18241c",fh="'Playfair Display'",fb="Inter",gf="Playfair+Display:wght@400;600;700&family=Inter:wght@400;600",
+ about=['Barbearia com duas unidades em Cascavel, uma na Afonso Pena e outra na Vicente Machado.', 'O Clube Zicartola oferece cortes ilimitados para quem quer manter o visual sempre em dia.'],tags=['Corte', 'Barba', 'Clube Zicartola', 'Duas unidades']),
+ dict(slug="avalon",name="Avalon Barbearia",short="Avalon",bairro="Cascavel",tel="(45) 99935-9999",wa="5545999359999",ig="avalonbarbearia",emb="mA",kicker="Barbearia clássica · Cascavel-PR",
+ h1="Barbearia clássica.",lead="Agende seu horário e sinta a diferença. Corte e barba no estilo clássico, em Cascavel.",addr="R. Eng. Rebouças, 2101 · Cascavel-PR",hours="",
+ bg="#070707",fg="#f4f4f2",mut="#8c8c88",ac="#e6e6e1",ac2="#1c1c1c",fh="'Playfair Display'",fb="Inter",gf="Playfair+Display:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Avalon é uma barbearia clássica de Cascavel, com foco em corte e barba bem feitos.', 'Agende seu horário e sinta a diferença.'],tags=['Corte', 'Barba', 'Estilo clássico', 'Agendamento']),
+ dict(slug="forge-studio",name="Forge Studio Barber",short="Forge Studio",bairro="Cascavel",tel="(45) 99830-3488",wa="5545998303488",ig="forgestudiobarber",emb="shears",kicker="Barbearia · Visagismo masculino",
+ h1="Estilo refinado. Presença marcante.",lead="Forge Studio: barbearia e visagismo masculino em Cascavel. Agende sua experiência.",addr="R. Dr. Sandino Erasmo de Amorim, 1628 · Cascavel-PR",hours="",
+ bg="#0b0907",fg="#efe6d3",mut="#a09680",ac="#c29a4d",ac2="#221b11",fh="'Playfair Display'",fb="Inter",gf="Playfair+Display:wght@400;600;700&family=Inter:wght@400;600",
+ about=['Barbearia e visagismo masculino em Cascavel, com atendimento pensado para valorizar o seu estilo.', 'Agende sua experiência.'],tags=['Corte', 'Barba', 'Visagismo', 'Kids']),
+ dict(slug="zacka",name="Zacka Barber Shop",short="Zacka Barber Shop",bairro="Cascavel",tel="(45) 99102-3436",wa="5545991023436",ig="zackabarbershop",emb="pole",kicker="Desde 2021 · Cascavel-PR",
+ h1="Barbearia de respeito.",lead="Zacka Barber Shop: barbearia de respeito em Cascavel, desde 2021. Eventos, kids e Dia do Noivo.",addr="R. Jorge Lacerda, 1075 · Cascavel-PR",hours="",
+ bg="#090d19",fg="#f3f0e8",mut="#98a0b5",ac="#e03a3e",ac2="#151c33",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['Desde 2021, a Zacka Barber Shop atende com respeito e dedicação em Cascavel.', 'Além do corte e da barba, tem atendimento kids, eventos e o Dia do Noivo.'],tags=['Corte', 'Barba', 'Kids', 'Dia do Noivo']),
+ dict(slug="area-vip",name="Barbearia Área VIP",short="Área VIP",bairro="Cascavel",tel="(45) 98840-8324",wa="5545988408324",ig="barbeariareavip",emb="mV",kicker="Barbearia · Clube VIP",
+ h1="Seu corte VIP.",lead="Agende seu corte VIP e surpreenda-se! Conheça o Clube VIP da Área VIP, em Cascavel.",addr="R. Souza Naves, 3558 · Cascavel-PR",hours="",
+ bg="#0a0a07",fg="#fafafa",mut="#9d9d92",ac="#ffd400",ac2="#1f1d0f",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Área VIP é uma barbearia de Cascavel com o Clube VIP: planos para quem quer cuidar do visual com frequência.', 'Agende o seu corte VIP.'],tags=['Corte', 'Barba', 'Clube VIP', 'Agendamento']),
+ dict(slug="queiroz",name="Barbearia Queiroz Coisa de Macho",short="Queiroz",bairro="Cascavel",tel="(45) 93300-2740",wa="5545933002740",ig="barbeariaqueiroz",emb="mQ",kicker="Coisa de Macho · Cascavel-PR",
+ h1="Coisa de macho.",lead="Sua melhor escolha em barba, cabelo, bigode e cerveja, em Cascavel.",addr="R. Domiciano Theobaldo Bresolin, 291 · Cascavel-PR",hours="",
+ bg="#0b0a09",fg="#f1ece4",mut="#9c9488",ac="#e0a030",ac2="#231d14",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['Na Queiroz, a escolha é completa: barba, cabelo, bigode e cerveja.', 'Venha conhecer.'],tags=['Barba', 'Cabelo', 'Bigode', 'Cerveja']),
+ dict(slug="aguiar",name="Aguiar Barbearia",short="Aguiar",bairro="Coqueiral",tel="(45) 99828-1563",wa="5545998281563",ig="",emb="mA",kicker="Barbearia · Bairro Coqueiral",
+ h1="Seu corte em boas mãos.",lead="Aguiar Barbearia, no bairro Coqueiral, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="R. Francisco Bartinik, 262-370 · Coqueiral · Cascavel-PR",hours="",
+ bg="#0a0c10",fg="#f0f2f5",mut="#8f98a6",ac="#5aa9e6",ac2="#161c26",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Aguiar Barbearia atende no bairro Coqueiral, em Cascavel.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Coqueiral']),
+ dict(slug="pitt",name="Pitt Barbeiros",short="Pitt Barbeiros",bairro="Maria Luíza",tel="(45) 99800-6136",wa="5545998006136",ig="",emb="mP",kicker="Barbearia · Maria Luíza",
+ h1="Pitt Barbeiros.",lead="Barbearia na Av. Carlos Gomes, no bairro Maria Luíza, em Cascavel. Chame no WhatsApp e agende.",addr="Av. Carlos Gomes, 3901 · Maria Luíza · Cascavel-PR",hours="",
+ bg="#09090a",fg="#f4f4f4",mut="#98989c",ac="#d4202f",ac2="#1e1e21",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Pitt Barbeiros atende na Av. Carlos Gomes, no bairro Maria Luíza.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Maria Luíza']),
 ]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
@@ -84,7 +120,7 @@ footer{{text-align:center;color:var(--mut);font-size:12px;padding:26px;border-to
 <div class="top">Prévia criada pela Meridian · não é o site oficial de {name}</div>
 <nav><div class="logo">{embs}<span>{short}</span></div><a class="cta" href="{wal}">Agendar</a></nav>
 <header class="hero"><div class="emb">{embs}</div><div class="kick">{kicker}</div><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="btns"><a class="btn b1" href="{wal}">Agendar pelo WhatsApp</a><a class="btn b2" href="https://instagram.com/{ig}">@{ig}</a></div></header>
+<div class="btns"><a class="btn b1" href="{wal}">Agendar pelo WhatsApp</a>{btn2}</div></header>
 <div class="strip"><div>{strip}{strip}</div></div>
 <section class="rv"><div class="grid"><div><h2>Sobre</h2>{about}</div><div><h2 style="font-size:1.3rem">O que você encontra</h2><div class="cards" style="grid-template-columns:1fr 1fr">{cards}</div></div></div>
 <p class="note">Lista completa de serviços e valores será preenchida com as informações da própria barbearia.</p></section>
@@ -101,5 +137,5 @@ for s in S:
     cards="".join(f'<div class="card"><b>{E(t)}</b></div>' for t in s["tags"])
     maps="https://www.google.com/maps/search/"+urllib.parse.quote(s["name"]+" Cascavel PR")
     d=dict(s);d.update(name=E(s["name"]),short=E(s["short"]),h1=E(s["h1"]),lead=E(s["lead"]),kicker=E(s["kicker"]),addr=E(s["addr"]),
-      embs=EMB[s["emb"]],wal=wal,strip=strip,about="".join(f"<p>{E(p)}</p>" for p in s["about"]),cards=cards,hrs=hrs,maps=maps)
+      btn2=(f'<a class="btn b2" href="https://instagram.com/{s["ig"]}">@{s["ig"]}</a>' if s["ig"] else f'<a class="btn b2" href="{maps}">Ver no mapa</a>'),embs=EMB[s["emb"]],wal=wal,strip=strip,about="".join(f"<p>{E(p)}</p>" for p in s["about"]),cards=cards,hrs=hrs,maps=maps)
     open(f'{s["slug"]}/index.html',"w").write(T.format(**d))
