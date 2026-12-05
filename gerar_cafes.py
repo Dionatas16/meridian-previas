@@ -1,0 +1,105 @@
+import os, html, json, urllib.parse
+E=html.escape
+# horas: índice 0=domingo ... 6=sábado; lista de (abre,fecha) em "HH:MM"
+def H(d): return d
+CAFES=[
+dict(slug="delicie",name="Deliciê Doceria e Cafeteria",short="Deliciê",city="Toledo-PR",
+ tel="(45) 99971-8048",wa="5545999718048",ig="delicie_cafeteria",
+ kicker="Doceria e cafeteria · Toledo-PR",h1="Que nossa doçura seja contagiante!",
+ lead="Tortas, bolos, cafés e bebidas geladas no centro de Toledo. Passe para um café ou peça pelo iFood.",
+ addr="R. Sarandi, 839 · Centro · Toledo-PR",q="-24.7230482,-53.7400084",
+ hours={0:[],1:[("07:30","19:00")],2:[("07:30","19:00")],3:[("07:30","19:00")],4:[("07:30","19:00")],5:[("07:30","19:00")],6:[("07:30","19:00")]},
+ bg="#fff7f4",card="#ffffff",fg="#3a2030",mut="#8a6b78",ac="#d4607f",ac2="#f7dfe6",dark="#3a2030",fh="Playfair Display",
+ about=["A Deliciê é uma doceria e cafeteria no centro de Toledo, aberta de segunda a sábado.","O cardápio reúne cafés, bebidas quentes, tortas e bolos, frapês e sodas, além de eventos e do Café Orfeu."],
+ items=[("☕","Cafés","Do expresso ao café Orfeu."),("🍰","Tortas e bolos","Para o café da tarde ou para presentear."),("🔥","Bebidas quentes","Para esquentar o dia."),("🧋","Frapê","Bebidas geladas e cremosas."),("🍹","Sodas","Refrescantes e coloridas."),("🎉","Eventos","Encomendas para ocasiões especiais.")],
+ extra=("🛵","Peça pelo iFood","A Deliciê também atende por delivery no iFood.")),
+dict(slug="brooklyn-cafe",name="Brooklyn Café",short="Brooklyn Café",city="Toledo-PR",
+ tel="(45) 99862-4128",wa="5545998624128",ig="brooklyn.cafee",
+ kicker="Cafeteria · Centro de Toledo",h1="Um bom café, comidas gostosas e boa conversa.",
+ lead="O Brooklyn Café é um lugar para se encontrar, pedir um café e ficar mais um pouco.",
+ addr="Av. Deputado José Mendonça, 284 · Centro · Toledo-PR (antiga Siqueira Campos)",q="Av. Deputado José Mendonça 284, Toledo, PR",
+ hours={0:[],1:[("08:30","19:30")],2:[("08:30","19:30")],3:[("08:30","19:30")],4:[("08:30","19:30")],5:[("08:30","19:30")],6:[("08:30","12:00"),("14:00","18:00")]},
+ bg="#f5eee6",card="#fffaf4",fg="#2a1d15",mut="#7d6a5c",ac="#a2502c",ac2="#ecdccb",dark="#2a1d15",fh="Playfair Display",
+ about=["No Brooklyn Café, a ideia é simples: um bom café, comidas gostosas e boa conversa.","A casa é conhecida no centro de Toledo e está no Instagram com a rotina da cafeteria, os bolos e os eventos."],
+ items=[("☕","Cafés","O básico bem feito, todos os dias."),("🍽️","Comidas","Opções para o lanche e a refeição leve."),("🍰","Bolos","Para acompanhar o café."),("💬","Boa conversa","Um ambiente para ficar à vontade.")],
+ extra=None),
+dict(slug="stotte-cafe",name="Støtte Café",short="Støtte Café",city="Novo Sarandi · Toledo-PR",
+ tel="(45) 99857-4492",wa="5545998574492",ig="stotte_cafe",
+ kicker="Cafeteria · Novo Sarandi, Toledo-PR",h1="Um lugar feito para sentir, pausar e aproveitar.",
+ lead="Uma cafeteria no distrito de Novo Sarandi, em Toledo, para desacelerar com um bom café.",
+ addr="Av. Mal. Castelo Branco, 1460 · Novo Sarandi · Toledo-PR",q="-24.5640179,-53.9059047",
+ hours={0:[],1:[("14:00","19:00")],2:[("14:00","19:00")],3:[("14:00","19:00")],4:[("14:00","19:00")],5:[("08:00","11:00"),("14:00","19:00")],6:[("08:00","11:00"),("14:00","19:00")]},
+ bg="#f4ede3",card="#fffaf2",fg="#2b2118",mut="#7e6d5c",ac="#7a5a3c",ac2="#e9dccb",dark="#2b2118",fh="Playfair Display",
+ about=["A Støtte Café fica no distrito de Novo Sarandi, em Toledo, e foi pensada como um lugar para sentir, pausar e aproveitar.","Tem cardápio e combos, com atendimento à tarde de segunda a sábado e de manhã às sextas e sábados."],
+ items=[("📖","Cardápio","Cafés e acompanhamentos da casa."),("🍪","Combos","Combinações para dividir ou para aproveitar sozinho."),("🤎","Clientes","Quem passa por aqui volta.")],
+ extra=None),
+dict(slug="docitare",name="Docitare Doceria e Cafeteria",short="Docitare",city="Toledo-PR",
+ tel="(45) 99993-0308",wa="5545999930308",ig="",
+ kicker="Doceria e cafeteria · Centro de Toledo",h1="Doceria e cafeteria no centro de Toledo.",
+ lead="Doces e café em um só lugar. Chame no WhatsApp e confira as opções do dia.",
+ addr="R. Alm. Barroso, 2018 · Centro · Toledo-PR",q="-24.7316167,-53.7406915",
+ hours={0:[],1:[("12:00","19:00")],2:[("12:00","19:00")],3:[("12:00","19:00")],4:[("12:00","19:00")],5:[("12:00","19:00")],6:[("12:00","17:00")]},
+ bg="#fff5ee",card="#ffffff",fg="#3b2217",mut="#8c6c5c",ac="#c2573a",ac2="#f8e1d4",dark="#3b2217",fh="Playfair Display",
+ about=["A Docitare é uma doceria e cafeteria no centro de Toledo.","O atendimento é a partir do meio-dia, de segunda a sábado."],
+ items=[("🍰","Doces","Para adoçar o dia."),("☕","Café","Para acompanhar.")],
+ extra=None),
+]
+DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"]
+T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
+<link href="https://fonts.googleapis.com/css2?family={gf}:wght@500;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{{--bg:{bg};--card:{card};--fg:{fg};--mut:{mut};--ac:{ac};--ac2:{ac2};--dark:{dark}}}
+*{{box-sizing:border-box;margin:0;padding:0}}html{{scroll-behavior:smooth}}body{{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden;padding-bottom:70px}}
+.top{{background:var(--dark);color:#fff;text-align:center;font-size:12px;font-weight:600;padding:8px 14px}}
+nav{{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ac2)}}
+.logo{{font-family:'{fh}',serif;font-weight:900;font-size:1.25rem;color:var(--ac)}}nav ul{{display:flex;gap:22px;list-style:none;font-size:14px;font-weight:600}}nav a{{color:var(--fg);text-decoration:none}}nav a:hover{{color:var(--ac)}}
+.pill{{display:inline-flex;align-items:center;gap:8px;background:var(--ac2);color:var(--dark);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}}
+.dot{{width:9px;height:9px;border-radius:50%;background:#aaa}}.open .dot{{background:#2fa84f;box-shadow:0 0 0 4px #2fa84f33}}
+.hero{{max-width:1100px;margin:auto;padding:70px 22px 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}}
+.kick{{color:var(--ac);text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:600;margin-bottom:18px}}
+h1{{font-family:'{fh}',serif;font-weight:900;font-size:clamp(2.3rem,6.5vw,4.4rem);line-height:1.04;letter-spacing:-.01em}}
+.lead{{margin-top:20px;color:var(--mut);font-size:1.12rem;max-width:48ch}}.btns{{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}}
+.btn{{padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:.25s}}.b1{{background:var(--ac);color:#fff}}.b1:hover{{transform:translateY(-3px)}}.b2{{border:1.5px solid var(--ac);color:var(--ac)}}
+.art{{aspect-ratio:1;border-radius:50% 50% 46% 54%/55% 45% 55% 45%;background:radial-gradient(circle at 35% 30%,var(--ac2),var(--ac));display:flex;align-items:center;justify-content:center;font-size:clamp(5rem,16vw,9rem);box-shadow:0 30px 60px -20px var(--ac)}}
+section{{max-width:1100px;margin:auto;padding:70px 22px}}h2{{font-family:'{fh}',serif;font-weight:900;font-size:clamp(1.8rem,4.5vw,2.8rem);margin-bottom:26px}}
+.two{{display:grid;grid-template-columns:1fr 1fr;gap:44px}}.two p{{color:var(--mut);margin-bottom:14px;font-size:1.05rem}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}}
+.card{{background:var(--card);border:1px solid var(--ac2);border-radius:20px;padding:24px;transition:.3s}}.card:hover{{transform:translateY(-4px);border-color:var(--ac)}}
+.card i{{font-style:normal;font-size:2rem}}.card b{{display:block;font-family:'{fh}',serif;font-size:1.2rem;margin:8px 0 4px}}.card span{{color:var(--mut);font-size:14px}}
+.banner{{margin-top:18px;background:var(--dark);color:#fff;border-radius:20px;padding:22px 26px;display:flex;gap:16px;align-items:center}}.banner i{{font-style:normal;font-size:2rem}}.banner span{{opacity:.8;font-size:14px}}
+.note{{margin-top:16px;color:var(--mut);font-size:13px}}
+table{{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--ac2)}}td{{padding:13px 18px;border-bottom:1px solid var(--ac2)}}tr:last-child td{{border:0}}td:last-child{{text-align:right;font-weight:600}}tr.today{{background:var(--ac2)}}
+iframe{{width:100%;height:340px;border:0;border-radius:20px;filter:saturate(.9)}}.addr{{margin-bottom:16px;font-weight:600}}
+.final{{text-align:center;background:var(--dark);color:#fff;border-radius:28px;margin:0 22px 40px;padding:60px 22px;max-width:1056px;margin-inline:auto}}.final h2{{color:#fff}}
+footer{{text-align:center;color:var(--mut);font-size:12px;padding:20px 22px 30px}}
+.bar{{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:8px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--ac2)}}.bar a{{flex:1;text-align:center;padding:12px 6px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;background:var(--ac2);color:var(--dark)}}.bar a.w{{background:#25d366;color:#05230f}}
+.rv{{opacity:0;transform:translateY(22px);transition:.8s}}.rv.in{{opacity:1;transform:none}}
+@media(max-width:780px){{.hero,.two{{grid-template-columns:1fr}}.art{{max-width:260px;margin:auto;order:-1}}nav ul{{display:none}}.hero{{padding-top:40px}}}}</style></head><body>
+<div class="top">Prévia criada pela Meridian · não é o site oficial de {name}</div>
+<nav><div class="logo">{short}</div><ul><li><a href="#sobre">Sobre</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#horarios">Horários</a></li><li><a href="#onde">Onde estamos</a></li></ul><span class="pill" id="st"><span class="dot"></span><span id="stt">Horários</span></span></nav>
+<header class="hero"><div><div class="kick">{kicker}</div><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="btns"><a class="btn b1" href="{wal}">Falar no WhatsApp</a>{btn2}</div></div><div class="art">☕</div></header>
+<section id="sobre" class="rv"><div class="two"><div><h2>Sobre</h2>{about}</div><div><h2 style="font-size:1.3rem">Em resumo</h2><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><b style="font-size:1rem">Onde</b><span>{city}</span></div><div class="card"><b style="font-size:1rem">Contato</b><span>{tel}</span></div></div></div></div></section>
+<section id="cardapio" class="rv"><h2>O que você encontra</h2><div class="grid">{items}</div>{extra}<p class="note">O cardápio completo e os valores serão preenchidos com as informações da própria casa.</p></section>
+<section id="horarios" class="rv"><h2>Horários</h2><table id="tb">{rows}</table></section>
+<section id="onde" class="rv"><h2>Onde estamos</h2><p class="addr">{addr}</p><iframe loading="lazy" src="https://www.google.com/maps?q={mq}&z=16&output=embed" title="Mapa"></iframe><div class="btns"><a class="btn b2" href="{maps}">Abrir rota no Google Maps</a></div></section>
+<div class="final rv"><h2>Vamos tomar um café?</h2><a class="btn b1" style="background:#fff;color:var(--dark)" href="{wal}">Chamar no WhatsApp</a></div>
+<footer>Prévia de demonstração · Meridian, sites e automações</footer>
+<div class="bar"><a href="tel:+{wa}">Ligar</a><a class="w" href="{wal}">WhatsApp</a><a href="{maps}">Como chegar</a></div>
+<script>const H={hj};const n=new Date(new Date().toLocaleString('en-US',{{timeZone:'America/Sao_Paulo'}}));const d=n.getDay(),m=n.getHours()*60+n.getMinutes();const p=s=>{{const[a,b]=s.split(':');return +a*60+ +b}};
+document.querySelectorAll('#tb tr')[d].classList.add('today');let open=false,txt='Fechado agora';for(const[a,b]of H[d]){{if(m>=p(a)&&m<p(b)){{open=true;txt='Aberto agora · fecha às '+b}}else if(m<p(a)&&!open&&txt==='Fechado agora'){{txt='Fechado · abre às '+a}}}}
+document.getElementById('stt').textContent=txt;if(open)document.getElementById('st').classList.add('open');
+const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{{threshold:.1}});document.querySelectorAll('.rv').forEach(e=>o.observe(e))</script></body></html>'''
+for c in CAFES:
+    os.makedirs(c["slug"],exist_ok=True)
+    rows="".join("<tr><td>%s</td><td>%s</td></tr>"%(DIAS[i],(" e ".join(f"{a} às {b}" for a,b in c["hours"][i]) or "Fechado")) for i in range(7))
+    items="".join(f'<div class="card"><i>{i}</i><b>{E(t)}</b><span>{E(d)}</span></div>' for i,t,d in c["items"])
+    extra=f'<div class="banner"><i>{c["extra"][0]}</i><div><b>{E(c["extra"][1])}</b><br><span>{E(c["extra"][2])}</span></div></div>' if c["extra"] else ""
+    wal=f'https://wa.me/{c["wa"]}'
+    maps="https://www.google.com/maps/search/"+urllib.parse.quote(c["name"]+" Toledo PR")
+    btn2=f'<a class="btn b2" href="https://instagram.com/{c["ig"]}">@{c["ig"]}</a>' if c["ig"] else f'<a class="btn b2" href="{maps}">Ver no mapa</a>'
+    d=dict(c);d.update(name=E(c["name"]),short=E(c["short"]),kicker=E(c["kicker"]),h1=E(c["h1"]),lead=E(c["lead"]),addr=E(c["addr"]),city=E(c["city"]),
+      gf=c["fh"].replace(" ","+"),about="".join(f"<p>{E(p)}</p>" for p in c["about"]),items=items,extra=extra,rows=rows,wal=wal,maps=maps,btn2=btn2,
+      mq=urllib.parse.quote(c["q"]),hj=json.dumps({k:v for k,v in c["hours"].items()}))
+    d.pop("hours");d.pop("ig")
+    open(f'{c["slug"]}/index.html',"w").write(T.format(**d))
