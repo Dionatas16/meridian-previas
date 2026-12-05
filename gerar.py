@@ -9,7 +9,7 @@ EMB={
 
 def _mono(l):
     return '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="3"/><text x="30" y="41" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="32" fill="currentColor">'+l+'</text></svg>'
-for _l in "AVQP": EMB['m'+_l]=_mono(_l)
+for _l in "AVQPH": EMB['m'+_l]=_mono(_l)
 S=[dict(
  slug="studio-liow",name="Studio Liow Barber",short="Studio Liow",bairro="São Cristóvão",tel="(45) 99829-4321",wa="5545998294321",
  ig="studioliowbarber",emb="wings",kicker="Barbearia · Cascavel-PR",
@@ -82,6 +82,10 @@ dict(
  h1="Pitt Barbeiros.",lead="Barbearia na Av. Carlos Gomes, no bairro Maria Luíza, em Cascavel. Chame no WhatsApp e agende.",addr="Av. Carlos Gomes, 3901 · Maria Luíza · Cascavel-PR",hours="",
  bg="#09090a",fg="#f4f4f4",mut="#98989c",ac="#d4202f",ac2="#1e1e21",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue:wght@400;600;700&family=Inter:wght@400;600",
  about=['A Pitt Barbeiros atende na Av. Carlos Gomes, no bairro Maria Luíza.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Maria Luíza']),
+ dict(slug="hungari",name="Barbearia Hungari",short="Hungari",bairro="Maria Luíza",tel="(45) 99934-2997",wa="5545999342997",ig="",emb="mH",kicker="Barbearia · Maria Luíza",
+ h1="Corte com hora marcada.",lead="Barbearia Hungari, na Av. Carlos Gomes, no bairro Maria Luíza, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="Av. Carlos Gomes, 2562 · Maria Luíza · Cascavel-PR",hours="",
+ bg="#0b0b0d",fg="#f2f0ec",mut="#9a968f",ac="#c9a45c",ac2="#1a1814",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Barbearia Hungari atende na Av. Carlos Gomes, no bairro Maria Luíza.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Maria Luíza']),
 ]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
