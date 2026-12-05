@@ -127,6 +127,14 @@ dict(slug="cordova",name="Barbearia Cordova",short="Cordova",bairro="Neva",tel="
  h1="Jota's Barbearia.",lead="Barbearia na Av. Brasil, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="Av. Brasil, 4417 · Cascavel-PR",hours="",
  bg="#0b0a0a",fg="#f6f3ec",mut="#9d9890",ac="#e8c547",ac2="#25220f",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue:wght@400;600;700&family=Inter:wght@400;600",
  about=["A Jota's Barbearia atende na Av. Brasil, em Cascavel.", 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Cascavel']),
+ dict(slug="barber-beer-lago",name="Barber Beer Lago",short="Barber Beer Lago",bairro="Cascavel",tel="(45) 99121-5947",wa="5545991215947",ig="",emb="shears",kicker="Barbearia · Cascavel-PR",
+ h1="Barber Beer Lago.",lead="Barbearia na Av. Rocha Pombo, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="R. Rocha Pombo, 886 · Cascavel-PR",hours="",
+ bg="#0c0a08",fg="#f4eee4",mut="#9e9585",ac="#d9a441",ac2="#261d0e",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Barber Beer Lago atende na Rocha Pombo, em Cascavel.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Cascavel']),
+ dict(slug="catorze",name="Catorze Barbearia",short="Catorze Barbearia",bairro="Cascavel",tel="(45) 99964-0998",wa="5545999640998",ig="",emb="shears",kicker="Barbearia · Cascavel-PR",
+ h1="Catorze Barbearia.",lead="Barbearia na R. da Amizade, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="R. da Amizade, 754 · Cascavel-PR",hours="",
+ bg="#090b0e",fg="#eef2f6",mut="#8d97a3",ac="#6aa6e0",ac2="#121c28",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Catorze Barbearia atende na R. da Amizade, em Cascavel.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Cascavel']),
 ]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
