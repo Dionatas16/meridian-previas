@@ -135,6 +135,10 @@ dict(slug="cordova",name="Barbearia Cordova",short="Cordova",bairro="Neva",tel="
  h1="Catorze Barbearia.",lead="Barbearia na R. da Amizade, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="R. da Amizade, 754 · Cascavel-PR",hours="",
  bg="#090b0e",fg="#eef2f6",mut="#8d97a3",ac="#6aa6e0",ac2="#121c28",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
  about=['A Catorze Barbearia atende na R. da Amizade, em Cascavel.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Cascavel']),
+ dict(slug="eduardo-com",name="Eduardo.com Barbearia",short="Eduardo.com",bairro="Cascavel",tel="(45) 99979-5109",wa="5545999795109",ig="",emb="shears",kicker="Barbearia · Cascavel-PR",
+ h1="Eduardo.com Barbearia.",lead="Barbearia na Av. Brasil, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="Av. Brasil, 2962, sala 44 · Cascavel-PR",hours="",
+ bg="#0b0b0d",fg="#f1f1f3",mut="#9a9aa3",ac="#c9a45c",ac2="#1c1810",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Eduardo.com Barbearia atende na Av. Brasil, em Cascavel.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Cascavel']),
 ]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
