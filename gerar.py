@@ -10,6 +10,7 @@ EMB={
 def _mono(l):
     return '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="3"/><text x="30" y="41" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="32" fill="currentColor">'+l+'</text></svg>'
 for _l in "AVQPH": EMB['m'+_l]=_mono(_l)
+for _k,_l in {"mEx":"E","mB":"B","mI":"I","mM":"M","mEl":"E","mO":"O","mJ":"J"}.items(): EMB[_k]=_mono(_l)
 S=[dict(
  slug="studio-liow",name="Studio Liow Barber",short="Studio Liow",bairro="São Cristóvão",tel="(45) 99829-4321",wa="5545998294321",
  ig="studioliowbarber",emb="wings",kicker="Barbearia · Cascavel-PR",
@@ -94,6 +95,38 @@ dict(slug="cordova",name="Barbearia Cordova",short="Cordova",bairro="Neva",tel="
  h1="Corte com hora marcada.",lead="Barbearia Cordova, na Rua Cuiabá, no bairro Neva, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="R. Cuiabá, 3440 · Neva · Cascavel-PR",hours="",
  bg="#0b0b0d",fg="#f2f0ec",mut="#9a968f",ac="#c9a45c",ac2="#1a1814",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
  about=['A Barbearia Cordova atende na Rua Cuiabá, no bairro Neva.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Neva']),
+ dict(slug="executive-barber",name="Barbearia Executive Barber",short="Executive Barber",bairro="Centro",tel="(45) 99832-3262",wa="5545998323262",ig="executive_barber__",emb="mEx",kicker="Barbearia · Cascavel-PR",
+ h1="Tempo, cuidado e estilo.",lead="Aqui você desacelera e se cuida. Corte e barba com padrão alto, em Cascavel.",addr="R. Rafael Pícoli, 996 · Centro · Cascavel-PR",hours="",
+ bg="#0a0907",fg="#efe8dc",mut="#9a9285",ac="#b08d57",ac2="#201a12",fh="'Playfair Display'",fb="Inter",gf="Playfair+Display:wght@400;600;700&family=Inter:wght@400;600",
+ about=['Na Executive Barber, o foco é o tempo e o cuidado: um lugar para desacelerar e se cuidar.', 'Corte e barba com padrão alto.'],tags=['Corte', 'Barba', 'Padrão alto', 'Agendamento']),
+ dict(slug="blitz",name="Blitz Barbearia",short="Blitz Barbearia",bairro="Cascavel",tel="(45) 99807-1779",wa="5545998071779",ig="blitzbarbearia",emb="mB",kicker="Desde 2019 · Cascavel-PR",
+ h1="Sua parada de estilo.",lead="Blitz Barbearia, desde 2019. Agende seu horário e chegue com estilo.",addr="R. Guatemala, 885 · Cascavel-PR",hours="",
+ bg="#09091a",fg="#f1f0fa",mut="#9896b5",ac="#7c5cff",ac2="#17163a",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue:wght@400;600;700&family=Inter:wght@400;600",
+ about=['Desde 2019, a Blitz é a parada de estilo de quem passa por aqui.', 'Agende seu horário pelo WhatsApp.'],tags=['Corte', 'Barba', 'Desde 2019', 'Agendamento']),
+ dict(slug="impact",name="Barbearia IMPACT",short="IMPACT",bairro="Centro",tel="(45) 99919-8170",wa="5545999198170",ig="impact_barber",emb="mI",kicker="Barbearia · Cascavel-PR",
+ h1="Atendimento personalizado.",lead="Barbearia IMPACT: referência em atendimento personalizado, em Cascavel. Agende seu horário.",addr="Rua Paraná, 3033 · Térreo, Edifício Formato · Cascavel-PR",hours="",
+ bg="#0a0a0a",fg="#f5f5f5",mut="#9b9b9b",ac="#e0262b",ac2="#211010",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A IMPACT é referência em atendimento personalizado em Cascavel.', 'Agende seu horário pelo WhatsApp.'],tags=['Corte', 'Barba', 'Atendimento personalizado', 'Agendamento']),
+ dict(slug="master-barber",name="Master Barber Shop",short="Master Barber Shop",bairro="Cascavel",tel="(45) 99900-4211",wa="5545999004211",ig="masteerbarber",emb="mM",kicker="Barbearia · Cascavel-PR",
+ h1="Master Barber Shop.",lead="Agendamentos e ordem de chegada. Agende já o seu horário.",addr="Av. Papagaios, 871 · Cascavel-PR",hours="Seg a sex: 9h às 20h · Sáb: 9h às 18h",
+ bg="#090909",fg="#f2f2f2",mut="#9a9a9a",ac="#f2f2f2",ac2="#1d1d1d",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Master Barber Shop atende por agendamento e também por ordem de chegada.', 'Tem atendimento kids e tatuagem.'],tags=['Corte', 'Barba', 'Kids', 'Ordem de chegada']),
+ dict(slug="elias",name="Elias Barbearia",short="Elias Barbearia",bairro="Cascavel",tel="(45) 99800-0970",wa="5545998000970",ig="eliasbarbeariacvel",emb="mEl",kicker="Barbearia · Cascavel-PR",
+ h1="Atendimentos flexíveis.",lead="Elias Barbearia, na Rua Jorge Lacerda. Atendimento de segunda a sábado.",addr="R. Jorge Lacerda, 629 · Cascavel-PR",hours="Seg a sex: 8h às 20h · Sáb: 8h às 18h",
+ bg="#0b0906",fg="#f4ece0",mut="#a39989",ac="#f08a1c",ac2="#241a0e",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Elias Barbearia atende na Rua Jorge Lacerda, de segunda a sábado.', 'Atendimentos flexíveis, pelo WhatsApp.'],tags=['Cortes', 'Barbas', 'Atendimentos flexíveis', 'Seg a sáb']),
+ dict(slug="old-times",name="Barbearia Old Times",short="Old Times",bairro="Cascavel",tel="(45) 99829-9085",wa="5545998299085",ig="barbeariaoldtimes",emb="mO",kicker="Barbearia clássica · Cascavel-PR",
+ h1="Uma legítima barbearia clássica.",lead="Preparada para os dias modernos. Agende seu horário pelo WhatsApp.",addr="R. Alcides da Costa Ribeiro, 238 · Cascavel-PR",hours="",
+ bg="#0e0b08",fg="#f0e6d2",mut="#a39780",ac="#c8a876",ac2="#271f15",fh="'Playfair Display'",fb="Inter",gf="Playfair+Display:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Old Times é uma barbearia clássica preparada para os dias modernos.', 'Agende seu horário pelo WhatsApp.'],tags=['Corte', 'Barba', 'Estilo clássico', 'Agendamento']),
+ dict(slug="eduardo-passos",name="Barbearia Eduardo Passos",short="Eduardo Passos",bairro="Cascavel",tel="(45) 99103-7196",wa="5545991037196",ig="",emb="mP",kicker="Barbearia · Cascavel-PR",
+ h1="Eduardo Passos Barbearia.",lead="Barbearia na R. Osvaldo Cruz, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="R. Osvaldo Cruz, 2021 · Cascavel-PR",hours="",
+ bg="#090b0d",fg="#f0f4f4",mut="#8f9a9a",ac="#4fb3a5",ac2="#14211f",fh="'Oswald'",fb="Inter",gf="Oswald:wght@400;600;700&family=Inter:wght@400;600",
+ about=['A Barbearia Eduardo Passos atende na R. Osvaldo Cruz, em Cascavel.', 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Cascavel']),
+ dict(slug="jotas",name="Jota's Barbearia",short="Jota's Barbearia",bairro="Cascavel",tel="(45) 99935-7828",wa="5545999357828",ig="",emb="mJ",kicker="Barbearia · Cascavel-PR",
+ h1="Jota's Barbearia.",lead="Barbearia na Av. Brasil, em Cascavel. Chame no WhatsApp e agende seu horário.",addr="Av. Brasil, 4417 · Cascavel-PR",hours="",
+ bg="#0b0a0a",fg="#f6f3ec",mut="#9d9890",ac="#e8c547",ac2="#25220f",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue:wght@400;600;700&family=Inter:wght@400;600",
+ about=["A Jota's Barbearia atende na Av. Brasil, em Cascavel.", 'Chame no WhatsApp e agende o seu horário.'],tags=['Corte', 'Barba', 'Agendamento', 'Cascavel']),
 ]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
