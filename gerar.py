@@ -1,29 +1,97 @@
-import os, html
-B=[
- ("studio-liow","Studio Liow Barber","São Cristóvão","(45) 99829-4321","5545998294321","R. Paranaguá, 3062 - São Cristóvão, Cascavel - PR"),
- ("baruch","Baruch Barbearia","Canadá","(45) 99976-2523","5545999762523",""),
- ("casccavel","Casccavel","Brasília","(45) 99989-2925","5545999892925",""),
- ("navalhas-sharp","Navalha's Sharp","Maria Luíza","(45) 99902-2153","5545999022153",""),
+import os, html, urllib.parse
+E=html.escape
+EMB={
+'wings':'<svg viewBox="0 0 120 60" fill="currentColor"><path d="M60 30 C45 28 30 20 4 8 C14 24 30 36 52 38 Z"/><path d="M60 30 C75 28 90 20 116 8 C106 24 90 36 68 38 Z"/><path d="M52 42 C40 42 28 40 16 34 C26 46 40 50 56 48Z"/><path d="M68 42 C80 42 92 40 104 34 C94 46 80 50 64 48Z"/></svg>',
+'eagle':'<svg viewBox="0 0 120 60" fill="currentColor"><path d="M8 34 C30 30 44 22 56 8 C60 14 62 18 68 20 C80 12 100 10 112 14 C100 18 92 24 88 32 C80 30 72 32 66 38 C60 34 54 36 48 44 C38 40 22 38 8 34Z"/><circle cx="64" cy="24" r="2" fill="#000"/></svg>',
+'shears':'<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="62" r="9"/><circle cx="56" cy="62" r="9"/><path d="M29 54 L58 10M51 54 L22 10"/></svg>',
+'pole':'<svg viewBox="0 0 40 90"><defs><pattern id="s" width="40" height="24" patternUnits="userSpaceOnUse" patternTransform="skewY(-30)"><rect width="40" height="8" fill="#d62828"/><rect y="8" width="40" height="8" fill="#fff"/><rect y="16" width="40" height="8" fill="#1d4ed8"/></pattern></defs><rect x="8" y="10" width="24" height="70" rx="12" fill="url(#s)" stroke="#fff" stroke-width="2"/></svg>',
+}
+S=[dict(
+ slug="studio-liow",name="Studio Liow Barber",short="Studio Liow",bairro="São Cristóvão",tel="(45) 99829-4321",wa="5545998294321",
+ ig="studioliowbarber",emb="wings",kicker="Barbearia · Cascavel-PR",
+ h1="Elevar a sua imagem.",lead="Especialistas em elevar a sua imagem. Agende seu horário e venha viver a experiência Studio Liow.",
+ addr="R. Paranaguá, 3062 · São Cristóvão · Cascavel-PR",hours="",
+ bg="#08080a",fg="#f5f5f5",mut="#8e8e93",ac="#ffffff",ac2="#2b2b30",fh="'Archivo Black'",fb="Inter",gf="Archivo+Black&family=Inter:wght@400;600",
+ about=["Na Studio Liow Barber o foco é a sua imagem: corte, barba e acabamento pensados para quem quer sair daqui se sentindo melhor.","Atendimento por agendamento, direto pelo WhatsApp."],
+ tags=["Corte","Barba","Acabamento","Agendamento online"]),
+dict(
+ slug="baruch",name="Baruch Barbearia",short="Baruch",bairro="Canadá",tel="(45) 99976-2523",wa="5545999762523",
+ ig="baruchbarbeariaoficial",emb="eagle",kicker="Desde 2018 · Cascavel-PR",
+ h1="Lugar onde coisas boas acontecem.",lead="Baruch Barbearia, desde 2018. Estilo levado a sério, para você e também para os pequenos: conheça a Baruch Kids.",
+ addr="Bairro Canadá · Cascavel-PR",hours="",
+ bg="#050505",fg="#f4f4f4",mut="#8a8a8a",ac="#e8e8e8",ac2="#222",fh="'Bebas Neue'",fb="Inter",gf="Bebas+Neue&family=Inter:wght@400;600",
+ about=["Desde 2018, a Baruch é ponto de encontro de quem leva o visual a sério.","Tem espaço também para os pequenos: a Baruch Kids cuida do corte da criançada."],
+ tags=["Corte","Barba","Baruch Kids","Agendamento"]),
+dict(
+ slug="casccavel",name="Barbearia Cascavel",short="Barbearia Cascavel",bairro="Brasília",tel="(45) 99989-2925",wa="5545999892925",
+ ig="barbeariacascaveloficial",emb="shears",kicker="Tradição · Bairro Brasília",
+ h1="Barbearia Cascavel.",lead="No bairro Brasília, em frente ao mercado Gatti. De segunda a sábado, o seu corte em boas mãos.",
+ addr="Rua Vinícius de Moraes, 1126 · Brasília · Cascavel-PR (em frente ao mercado Gatti)",hours="Seg a sex: 9h às 21h · Sáb: 9h às 18h",
+ bg="#0b0906",fg="#f3ead6",mut="#a39878",ac="#c9a24b",ac2="#2a2316",fh="'Playfair Display'",fb="Inter",gf="Playfair+Display:wght@700;900&family=Inter:wght@400;600",
+ about=["Uma barbearia de bairro, com atendimento de segunda a sábado e horário estendido durante a semana.","Fica na Rua Vinícius de Moraes, 1126, em frente ao mercado Gatti."],
+ tags=["Corte","Barba","Seg a sex até 21h","Sáb até 18h"]),
+dict(
+ slug="navalhas-sharp",name="Navalha's Sharp",short="Navalha's Sharp",bairro="Maria Luíza",tel="(45) 99902-2153",wa="5545999022153",
+ ig="barbearianavalhassharp",emb="pole",kicker="Desde 2016 · Cascavel-PR",
+ h1="Mais que aparência. É a primeira impressão.",lead="Excelência em cada detalhe. Há 10 anos cuidando da primeira impressão de Cascavel.",
+ addr="Av. Carlos Gomes, 1919 · Cascavel-PR",hours="",
+ bg="#0a0a0b",fg="#f6f6f6",mut="#9a9a9f",ac="#e63946",ac2="#1b1b20",fh="'Oswald'",fb="Inter",gf="Oswald:wght@500;700&family=Inter:wght@400;600",
+ about=["Desde 2016, a Navalha's Sharp trabalha com um princípio: excelência em cada detalhe.","Além do corte e da barba, a casa oferece serviços extras."],
+ tags=["Corte","Barba","Serviços extras","Desde 2016"]),
 ]
 T='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>{n} · Prévia Meridian</title>
-<style>:root{{--bg:#0f0f10;--fg:#f3f1ec;--mut:#a29d93;--ac:#c9a45c;--card:#19191b}}
-*{{box-sizing:border-box;margin:0}}body{{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}}
-.bar{{background:var(--ac);color:#111;text-align:center;padding:8px 16px;font-size:13px;font-weight:600}}
-section{{max-width:860px;margin:0 auto;padding:56px 20px}}
-h1{{font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;letter-spacing:-.02em}}h2{{font-size:1.4rem;margin-bottom:14px;color:var(--ac)}}
-p{{color:var(--mut)}}.hero{{padding-top:90px}}.btn{{display:inline-block;margin-top:24px;background:var(--ac);color:#111;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none}}
-.card{{background:var(--card);border:1px dashed #3a3a3d;border-radius:14px;padding:22px}}
-footer{{text-align:center;color:var(--mut);font-size:13px;padding:30px 20px;border-top:1px solid #222}}</style></head><body>
-<div class="bar">Prévia criada pela Meridian · não é o site oficial de {n}</div>
-<section class="hero"><p>Barbearia · {b}, Cascavel-PR</p><h1>{n}</h1>
-<p style="margin-top:14px;max-width:520px">Agende seu horário direto pelo WhatsApp.</p>
-<a class="btn" href="https://wa.me/{w}">Chamar no WhatsApp</a></section>
-<section><h2>Serviços e preços</h2><div class="card"><p>Esta área será preenchida com os serviços e valores reais de {n}, enviados pela própria barbearia.</p></div></section>
-<section><h2>Galeria</h2><div class="card"><p>Espaço para as fotos reais do trabalho e do ambiente.</p></div></section>
-<section><h2>Onde estamos</h2><p>{loc}</p><p>WhatsApp: {t}</p></section>
-<footer>Prévia de demonstração · Meridian — sites e automações</footer></body></html>'''
-for s,n,b,t,w,a in B:
-    os.makedirs(s,exist_ok=True)
-    loc=html.escape(a) if a else f"Bairro {b}, Cascavel - PR"
-    open(f"{s}/index.html","w").write(T.format(n=html.escape(n),b=b,t=t,w=w,loc=loc))
+<meta name="robots" content="noindex,nofollow"><title>{name} · Prévia Meridian</title>
+<link href="https://fonts.googleapis.com/css2?family={gf}&display=swap" rel="stylesheet">
+<style>:root{{--bg:{bg};--fg:{fg};--mut:{mut};--ac:{ac};--ac2:{ac2}}}
+*{{box-sizing:border-box;margin:0;padding:0}}html{{scroll-behavior:smooth}}
+body{{background:var(--bg);color:var(--fg);font:16px/1.65 {fb},system-ui,sans-serif;overflow-x:hidden}}
+.top{{background:var(--ac);color:#000;text-align:center;font-size:12px;font-weight:600;padding:7px 14px;letter-spacing:.02em}}
+nav{{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ac2)}}
+.logo{{display:flex;align-items:center;gap:12px;font-family:{fh},sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:1.05rem}}
+.logo svg{{width:46px;height:30px;color:var(--ac)}}nav a.cta{{background:var(--ac);color:#000;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}}
+.hero{{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:60px 24px;max-width:1100px;margin:auto;position:relative}}
+.hero .emb{{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:min(60vw,520px);color:var(--ac);opacity:.09;pointer-events:none}}
+.kick{{color:var(--ac);text-transform:uppercase;letter-spacing:.25em;font-size:12px;font-weight:600;margin-bottom:22px}}
+h1{{font-family:{fh},sans-serif;font-size:clamp(2.6rem,9vw,6.4rem);line-height:.98;text-transform:uppercase;max-width:14ch;letter-spacing:-.01em}}
+.lead{{margin-top:26px;max-width:46ch;color:var(--mut);font-size:1.12rem}}
+.btns{{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}}.btn{{padding:15px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.25s}}
+.b1{{background:var(--ac);color:#000}}.b1:hover{{transform:translateY(-3px)}}.b2{{border:1px solid var(--mut);color:var(--fg)}}.b2:hover{{border-color:var(--ac);color:var(--ac)}}
+.strip{{border-block:1px solid var(--ac2);overflow:hidden;white-space:nowrap;padding:16px 0;background:var(--ac2)}}
+.strip div{{display:inline-block;animation:m 28s linear infinite;font-family:{fh},sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--ac);font-size:1.1rem}}
+@keyframes m{{to{{transform:translateX(-50%)}}}}
+section{{max-width:1100px;margin:auto;padding:90px 24px}}
+h2{{font-family:{fh},sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,5vw,3rem);margin-bottom:28px}}
+.grid{{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}}.grid p{{color:var(--mut);margin-bottom:16px;font-size:1.05rem}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}}
+.card{{border:1px solid var(--ac2);background:linear-gradient(160deg,var(--ac2),transparent);border-radius:16px;padding:26px;transition:.3s}}.card:hover{{border-color:var(--ac);transform:translateY(-4px)}}
+.card b{{font-family:{fh},sans-serif;text-transform:uppercase;font-size:1.2rem;display:block;margin-bottom:6px}}.card span{{color:var(--mut);font-size:14px}}
+.note{{margin-top:18px;color:var(--mut);font-size:13px}}
+.info{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.info div{{border:1px solid var(--ac2);border-radius:16px;padding:22px}}
+.info small{{color:var(--ac);text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:600}}.info p{{margin-top:8px}}
+.final{{text-align:center;padding:100px 24px;border-top:1px solid var(--ac2)}}.final h2{{max-width:16ch;margin:0 auto 26px}}
+footer{{text-align:center;color:var(--mut);font-size:12px;padding:26px;border-top:1px solid var(--ac2)}}
+.wa{{position:fixed;right:18px;bottom:18px;background:#25d366;color:#000;font-weight:700;padding:13px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0008;z-index:10}}
+.rv{{opacity:0;transform:translateY(24px);transition:.8s}}.rv.in{{opacity:1;transform:none}}
+@media(max-width:760px){{.grid{{grid-template-columns:1fr}}section{{padding:60px 20px}}nav a.cta{{display:none}}}}</style></head><body>
+<div class="top">Prévia criada pela Meridian · não é o site oficial de {name}</div>
+<nav><div class="logo">{embs}<span>{short}</span></div><a class="cta" href="{wal}">Agendar</a></nav>
+<header class="hero"><div class="emb">{embs}</div><div class="kick">{kicker}</div><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="btns"><a class="btn b1" href="{wal}">Agendar pelo WhatsApp</a><a class="btn b2" href="https://instagram.com/{ig}">@{ig}</a></div></header>
+<div class="strip"><div>{strip}{strip}</div></div>
+<section class="rv"><div class="grid"><div><h2>Sobre</h2>{about}</div><div><h2 style="font-size:1.3rem">O que você encontra</h2><div class="cards" style="grid-template-columns:1fr 1fr">{cards}</div></div></div>
+<p class="note">Lista completa de serviços e valores será preenchida com as informações da própria barbearia.</p></section>
+<section class="rv"><h2>Visite</h2><div class="info"><div><small>Endereço</small><p>{addr}</p></div>{hrs}<div><small>WhatsApp</small><p>{tel}</p></div><div><small>Mapa</small><p><a style="color:var(--ac)" href="{maps}">Abrir no Google Maps</a></p></div></div></section>
+<section class="final rv"><h2>Pronto para o próximo corte?</h2><a class="btn b1" href="{wal}">Chamar no WhatsApp</a></section>
+<footer>Prévia de demonstração · Meridian, sites e automações</footer>
+<a class="wa" href="{wal}">WhatsApp</a>
+<script>const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{{threshold:.12}});document.querySelectorAll('.rv').forEach(e=>o.observe(e))</script></body></html>'''
+for s in S:
+    os.makedirs(s["slug"],exist_ok=True)
+    wal=f'https://wa.me/{s["wa"]}'
+    strip="".join(f'{E(t)} &nbsp;✦&nbsp; ' for t in s["tags"])*2
+    hrs=f'<div><small>Horário</small><p>{E(s["hours"])}</p></div>' if s["hours"] else ""
+    cards="".join(f'<div class="card"><b>{E(t)}</b></div>' for t in s["tags"])
+    maps="https://www.google.com/maps/search/"+urllib.parse.quote(s["name"]+" Cascavel PR")
+    d=dict(s);d.update(name=E(s["name"]),short=E(s["short"]),h1=E(s["h1"]),lead=E(s["lead"]),kicker=E(s["kicker"]),addr=E(s["addr"]),
+      embs=EMB[s["emb"]],wal=wal,strip=strip,about="".join(f"<p>{E(p)}</p>" for p in s["about"]),cards=cards,hrs=hrs,maps=maps)
+    open(f'{s["slug"]}/index.html',"w").write(T.format(**d))
